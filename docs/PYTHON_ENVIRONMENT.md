@@ -1,8 +1,9 @@
 # Python selection and developer dependencies
 
-All active development, research, tests, benchmarks, browser automation and play
-require **Python 3.13 or newer**, declared in `pyproject.toml`. This PC qualifies
-CPython **3.14.4**. M4 production acceptance now validates project CPython
+For new development, research, tests, benchmarks, browser automation and play,
+use maintained **Python 3.14**. The package metadata still accepts **Python 3.13+
+for backwards compatibility**; that is not a recommendation for new installs.
+This PC qualifies CPython **3.14.4**. M4 production acceptance now validates project CPython
 **3.14.10** and the available **3.13.18** interpreter, with actual Safari/Chrome
 checks using the project environment; see [P-default qualification](P_DEFAULT_INTEGRATION.md). Python is still the only
 application dependency besides a modern browser. Optional developer packages
@@ -87,7 +88,7 @@ selection alone does not govern arbitrary external terminal commands.
 
 ## Native Windows convenience launcher
 
-Install a Windows Python 3.13+ interpreter separately from WSL. `start_windows.cmd`
+Install a maintained Windows Python 3.14 interpreter separately from WSL. `start_windows.cmd`
 tries `REVERSI_PYTHON`, active Windows `VIRTUAL_ENV`, `.venv\Scripts\python.exe`,
 then `py -3`, then `python`. `launch.py` rejects an interpreter below 3.13 before
 opening a server/browser. Set the Windows environment override if `py -3`
@@ -97,7 +98,7 @@ the browsers run on Windows while Python hosting runs under WSL2.
 
 ## Mac setup
 
-Install a user-managed Python 3.13+ using a Python.org macOS installer, Homebrew
+Install a user-managed Python 3.14 using a Python.org macOS installer, Homebrew
 (`brew install python@3.14`, if already using Homebrew), or an existing Python
 version manager. Do not replace Apple's system interpreter or change its
 symlinks. Explicitly run that installed interpreter with `-m venv .venv`, activate,

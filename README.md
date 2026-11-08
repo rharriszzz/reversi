@@ -39,7 +39,7 @@ The deployment contains only the 18 allowlisted runtime/icon/license files, not
 research archives or the repository tree. The local Python launcher below remains
 available for desktop use, including offline local play.
 
-Use **Python 3.13+**. This M4 Mac's project environment is **Python 3.14.10**;
+For new development use maintained **Python 3.14**. This M4 Mac's project environment is **Python 3.14.10**;
 the qualified WSL2 Ubuntu environment uses **3.14.4**. See
 [interpreter selection and setup](docs/PYTHON_ENVIRONMENT.md).
 
@@ -171,7 +171,7 @@ are a short follow-up, and Intel Mac hardware is not newly tested.
 
 ## Optional native C++ research startup
 
-A C++17 compiler and Node 20+ are needed to build the research executable and
+A C++17 compiler and maintained Node.js 24+ are needed to build the research executable and
 export verified frozen coefficients. Node is a development/test tool, not a play
 dependency. The Mac environment currently uses Node 24.22.1 and Apple Clang 21.
 
