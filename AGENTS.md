@@ -4,7 +4,7 @@
 
 Read `USER_REQUESTS.md` **first**. It preserves the user's own words and requirements. `README.md`, `docs/ARCHITECTURE.md`, and `CODEX_PROMPT.md` contain assistant-origin design decisions; distinguish those from actual user requests. Do not rewrite `USER_REQUESTS.md` unless the user provides additional requests, and then append those **verbatim**, chronologically, without assistant paraphrase.
 
-Use repository name `reversi`; user account `rharriszzz`. Target **Windows 11 WSL2 as the primary development environment** and **current macOS (Apple Silicon and Intel)** as a coequal supported runtime. Keep Python 3 + modern-browser play dependency-free; Node 20+ is for tests only. Native Windows launch is a supported convenience but not the primary target.
+Use repository name `reversi`; user account `rharriszzz`. Target **Windows 11 WSL2 as the primary development environment** and **current macOS (Apple Silicon and Intel)** as a coequal supported runtime. Keep Python 3 + modern-browser play dependency-free; Node 24 LTS is for tests only. Native Windows launch is a supported convenience but not the primary target.
 
 ## Development rules
 

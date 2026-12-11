@@ -287,7 +287,7 @@ git pull --ff-only
 # Use the absolute path to your installed Python 3.13+ interpreter:
 python3.14 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements-dev-pc-20261030.txt
+uv pip install --python .venv/bin/python -r pyproject.toml --extra dev
 python -m pip check
 python -c 'import sys; print(sys.version); print(sys.executable); print(sys.prefix)'
 CXX=clang++ node scripts/native/build.mjs

@@ -6,4 +6,4 @@ requires-python = ">=3.13"
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["playwright==1.64.1", "websockets==15.0.1", "matplotlib==3.11.2", "numpy==2.5.4"]
+dev = ["playwright==1.66.0", "websockets==15.0.1", "matplotlib==3.11.2", "numpy==2.5.4"]

@@ -3,7 +3,7 @@
 For new development, research, tests, benchmarks, browser automation and play,
 use maintained **Python 3.14**. The package metadata still accepts **Python 3.13+
 for backwards compatibility**; that is not a recommendation for new installs.
-This PC qualifies CPython **3.14.4**. M4 production acceptance now validates project CPython
+The WSL project environment uses CPython **3.14.11**. M4 production acceptance now validates project CPython
 **3.14.10** and the available **3.13.18** interpreter, with actual Safari/Chrome
 checks using the project environment; see [P-default qualification](P_DEFAULT_INTEGRATION.md). Python is still the only
 application dependency besides a modern browser. Optional developer packages
@@ -11,38 +11,19 @@ are never imported by application startup.
 
 ## WSL2 and macOS
 
-Choose an installed supported interpreter explicitly, then activate the project
-environment. For the upgraded PC:
+On this WSL installation the maintained interpreter is installed under
+`~/.local/opt`. For a fresh project environment, use the following commands
+from the checkout. The development dependencies come from `pyproject.toml`.
 
 ```bash
-cd ~/git/reversi
-python3.14 -m venv .venv
+uv venv --seed --python "$HOME/.local/opt/cpython-3.14.11-20261211/bin/python3.14" .venv
 source .venv/bin/activate
-python -m pip install -r requirements-dev-pc-20261030.txt
+uv pip install -r pyproject.toml --extra dev
 python -m pip check
-python -c 'import sys; print(sys.version); print(sys.executable); print(sys.prefix)'
-./start.sh
 python -m unittest discover -s tests -p 'test_*.py'
 npm test
 ```
 
-The PC's Ubuntu installation lacks `ensurepip`, so the normal `venv` command
-failed. This was resolved without a system package install using PyPA's
-user-scoped virtualenv zipapp:
-
-```bash
-mkdir -p .local-research/python-tools
-python3.14 -c 'import urllib.request; urllib.request.urlretrieve("https://bootstrap.pypa.io/virtualenv.pyz", ".local-research/python-tools/virtualenv.pyz")'
-python3.14 .local-research/python-tools/virtualenv.pyz --python /usr/bin/python3.14 .venv
-source .venv/bin/activate
-python -m pip install -r requirements-dev-pc-20261030.txt
-```
-
-The downloaded bootstrap and environment stay ignored. The qualification
-certificate records the bootstrap hash and complete package versions. Do not
-reuse a venv across a Python minor-version upgrade: the old project's venv had
-3.10 package directories even though `/usr/bin/python3` now resolved to 3.14.
-Its metadata is retained locally; the old browser venv path now links to `.venv`.
 The single active 3.14 environment serves development, plotting and automation.
 
 `start.sh` and Node's `scripts/python.mjs` choose `REVERSI_PYTHON`, then an
@@ -124,10 +105,9 @@ python -c 'import sys; print(sys.executable, sys.version, sys.base_prefix)'
 python -m pip check
 python -m unittest discover -s tests -p 'test_*.py'
 npm test
-# Fresh installation, if uv is already available:
-uv python install 3.14 --install-dir "$HOME/.local/share/reversi-python" --no-bin
-"$HOME/.local/share/reversi-python/cpython-3.14.10-macos-aarch64-none/bin/python3.14" -m venv .venv
-.venv/bin/python -m pip install -r requirements-dev-mac-20261030.txt
+# Fresh installation with uv:
+uv venv --seed --python 3.14 .venv
+uv pip install --python .venv/bin/python -r pyproject.toml --extra dev
 ```
 
 Node 24.22.1 remains MacPorts-managed. npm 12.2.1 is user-scoped at

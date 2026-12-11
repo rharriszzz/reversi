@@ -40,7 +40,7 @@ research archives or the repository tree. The local Python launcher below remain
 available for desktop use, including offline local play.
 
 For new development use maintained **Python 3.14**. This M4 Mac's project environment is **Python 3.14.10**;
-the qualified WSL2 Ubuntu environment uses **3.14.4**. See
+the WSL2 Ubuntu environment uses **3.14.11**. See
 [interpreter selection and setup](docs/PYTHON_ENVIRONMENT.md).
 
 On **macOS (Apple Silicon or Intel)** or **Windows 11 WSL2 Ubuntu**:

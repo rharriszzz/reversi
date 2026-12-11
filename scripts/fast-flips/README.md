@@ -23,7 +23,7 @@ immutable after measurement. Choose a fresh directory to rebuild.
 
 ## Common native recipe
 
-Use the existing qualified Python 3.14 environment, Node 20+ and C++ compiler.
+Use the existing qualified Python 3.14 environment, Node 24 LTS and C++ compiler.
 On the PC, verify GCC 15 and the actual Ubuntu/WSL installation first. Do not
 install older versions. These commands work in WSL bash and macOS zsh/bash;
 select the actual compiler available on that machine.
