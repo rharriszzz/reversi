@@ -39,8 +39,8 @@ REVERSI_PYTHON="$PWD/.venv/bin/python" node scripts/native/benchmark.mjs
 
 Wasm SDK setup, production compilation and standalone assertion compilation
 also export the selected interpreter as `EMSDK_PYTHON`. The pinned upstream
-[compiler wrapper](https://github.com/emscripten-core/emscripten/blob/4.0.22/em%2B%2B)
-and [SDK wrapper](https://github.com/emscripten-core/emsdk/blob/4.0.22/emsdk)
+[compiler wrapper](https://github.com/emscripten-core/emscripten/blob/4.0.23/em%2B%2B)
+and [SDK wrapper](https://github.com/emscripten-core/emsdk/blob/4.0.23/emsdk)
 honor that variable; otherwise an SDK can select its own bundled Python. This
 PC did not install an SDK or rebuild the production artifact. Repeat the actual
 SDK/Python 3.14 compilation check on the Mac before claiming it qualified.
@@ -88,6 +88,15 @@ separate native package/interpreter checks; do not copy the PC venv. Python 3.13
 is supported by policy but this step's actual test evidence is Python 3.14 only.
 
 
+## Mac development environment (2026-12-14)
+
+Activate `.venv` to use Python 3.14.11 and npm 12.2.3 with MacPorts Node
+24.24.0. Install current development dependencies from `pyproject.toml`.
+Run `sh scripts/wasm/setup.sh` for the 4.0.23 compiler in
+`~/.local/share/reversi-emsdk-4.0.23`. The build scripts select the project
+Python and the running Node executable. The published Wasm and historical
+experiments retain their original compiler records.
+
 ## Qualified M4 environment (2026-10-30)
 
 This Mac uses **Python 3.14.10**, ARM64, in repository `.venv`; the minimum
@@ -116,7 +125,7 @@ Node 24.22.1 remains MacPorts-managed. npm 12.2.1 is user-scoped at
 Recreate those optional development links with:
 
 ```bash
-npm install --prefix "$HOME/.local/share/reversi-node-tools" npm@12.2.1
+npm install --prefix "$HOME/.local/share/reversi-node-tools" npm@12.2.3
 ln -s "$HOME/.local/share/reversi-node-tools/node_modules/npm/bin/npm-cli.js" .venv/bin/npm
 ln -s "$HOME/.local/share/reversi-node-tools/node_modules/npm/bin/npx-cli.js" .venv/bin/npx
 source .venv/bin/activate
